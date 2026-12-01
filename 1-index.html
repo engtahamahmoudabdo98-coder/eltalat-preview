@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التلات الممتاز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Cairo,system-ui,sans-serif;background:#07140d;color:#fff;min-height:100vh}
+.hero{padding:40px 20px 60px;text-align:center;background:radial-gradient(circle at 50% 0,#14532d 0,#07140d 70%),repeating-linear-gradient(90deg,#0b1f14 0 40px,#0d2618 40px 80px)}
+.badge{display:inline-block;background:#facc15;color:#111;font-weight:900;padding:4px 14px;border-radius:99px;font-size:14px}
+h1{font-size:44px;font-weight:900;margin:14px 0 6px}h1 span{color:#facc15}
+.sub{color:#a7f3d0;font-size:17px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:26px auto 0}
+.info div{background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;padding:12px 6px}
+.info b{display:block;font-size:20px;color:#facc15}.info small{color:#bbb}
+.card{max-width:520px;margin:-30px auto 40px;background:#fff;color:#111;border-radius:24px;padding:24px;box-shadow:0 20px 50px #0008;position:relative}
+.card h2{font-size:22px;margin-bottom:4px}.hint{color:#666;font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+input[type=text],input[type=tel]{width:100%;padding:14px;border:2px solid #e5e7eb;border-radius:12px;font:inherit}
+input:focus{outline:none;border-color:#16a34a}
+.pay{background:#f0fdf4;border:1px dashed #16a34a;border-radius:14px;padding:12px;font-size:14px;margin-top:14px}
+.pay b{color:#15803d}
+.drop{display:block;border:2px dashed #9ca3af;border-radius:14px;padding:22px;text-align:center;color:#555;cursor:pointer}
+.drop.ok{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+.list{max-width:520px;margin:0 auto 40px;padding:0 20px}.list h3{margin-bottom:10px;color:#facc15}
+.p{display:flex;justify-content:space-between;background:#ffffff10;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.p i{font-style:normal;color:#4ade80}.p em{font-style:normal;color:#fbbf24}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style></head><body>
+<section class="hero"><span class="badge">⚽ كل ثلاثاء</span><h1>التلات <span>الممتاز</span></h1>
+<p class="sub">سجّل مكانك في ماتش الأسبوع</p>
+<div class="info"><div><b>7:00 م</b><small>الموعد</small></div><div><b id="left">—</b><small>أماكن متبقية</small></div><div><b>[السعر]</b><small>للاعب</small></div></div></section>
+<form class="card" id="f"><h2>تسجيل اللاعب</h2><p class="hint">3 خطوات: بياناتك، التحويل، صورة الإيصال</p>
+<label>الاسم</label><input type="text" required placeholder="اسمك الثلاثي">
+<label>رقم الموبايل</label><input type="tel" required placeholder="01xxxxxxxxx">
+<div class="pay">حوّل <b>[المبلغ]</b> على <b>[رقم المحفظة / إنستاباي]</b> ثم ارفع صورة التحويل.</div>
+<label>صورة التحويل</label><label class="drop" id="d">📸 اضغط لرفع الصورة<input type="file" accept="image/*" hidden required id="file"></label>
+<button>تأكيد التسجيل</button></form>
+<section class="list"><h3>المسجلون هذا الأسبوع</h3><div id="L"></div></section>
+<footer>معاينة تصميم فقط، لم يتم ربطها بالشيت بعد</footer>
+<script>
+const names=[["أحمد محمد",1],["مصطفى علي",1],["كريم حسن",1],["عمر سعيد",0]];
+L.innerHTML=names.map(n=>`<div class="p"><span>${n[0]}</span>${n[1]?'<i>✔ مدفوع</i>':'<em>بانتظار المراجعة</em>'}</div>`).join('');
+left.textContent=14-names.length;
+file.onchange=()=>{d.classList.add('ok');d.firstChild.textContent='✔ '+file.files[0].name};
+f.onsubmit=e=>{e.preventDefault();f.innerHTML='<h2>✅ تم التسجيل</h2><p class="hint">هنراجع التحويل ونأكد لك. نشوفك الثلاثاء!</p>'};
+</script></body></html>
